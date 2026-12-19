@@ -31,6 +31,7 @@ namespace SoulsModelTool
             toSMD = 7,
             toCMSH = 8,
             toCTXR = 9,
+            toDDS = 10,
         }
 
         private void Application_Startup(object sender, StartupEventArgs e)
@@ -88,6 +89,9 @@ namespace SoulsModelTool
                         case "-tosmd":
                             smtSetting.exportFormat = ExportFormat.Smd;
                             action = SoulsModelAction.toSMD;
+                            break;
+                        case "-todds":
+                            action = SoulsModelAction.toDDS;
                             break;
                         case "-toflver":
                             action = SoulsModelAction.toFlver;
@@ -198,6 +202,7 @@ namespace SoulsModelTool
                         break;
                     case SoulsModelAction.toFBX:
                     case SoulsModelAction.toSMD:
+                    case SoulsModelAction.toDDS:
                         FileHandler.ConvertFileSMT(filePaths.ToArray());
                         break;
                     case SoulsModelAction.toObj:
