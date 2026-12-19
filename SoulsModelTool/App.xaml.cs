@@ -193,6 +193,9 @@ namespace SoulsModelTool
 
                 switch (action)
                 {
+                    case SoulsModelAction.toCTXR:
+                        FileHandler.ConvertDDSToCTXR(filePaths.ToArray());
+                        break;
                     case SoulsModelAction.toFBX:
                     case SoulsModelAction.toSMD:
                         FileHandler.ConvertFileSMT(filePaths.ToArray());

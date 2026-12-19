@@ -2,6 +2,7 @@
 using AquaModelLibrary.Core.FromSoft;
 using AquaModelLibrary.Core.General;
 using AquaModelLibrary.Core.ToolUX;
+using AquaModelLibrary.Data.BluePoint.CTXR;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,6 +20,21 @@ namespace SoulsModelTool
             } else
             {
                 BluePointConvert.ConvertCMDLCMSHPerAnim(file, caniFiles);
+            }
+        }
+
+        public static void ConvertDDSToCTXR(string[] fileNames)
+        {
+            foreach(var file in fileNames)
+            {
+                switch(Path.GetExtension(file).ToLower())
+                {
+                    case ".dds":
+                        CTXR.ConvertDDSToCTXR_CTXC(file, file.Replace(".dds", ".ctxr"));
+                        break;
+                    default: //Ignore non dds files
+                        break;
+                }
             }
         }
 
