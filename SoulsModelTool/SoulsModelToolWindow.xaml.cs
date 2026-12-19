@@ -91,6 +91,8 @@ namespace SoulsModelTool
             addDummyNodeCB.IsChecked = smtSetting.addFlverDummies;
             parentDummyToAttachCB.IsChecked = smtSetting.parentDummiesToAttachNodes;
             includeTangentDataCB.IsChecked = smtSetting.addTangentData;
+            oneModelDeSRCB.IsChecked = smtSetting.oneModelDeSR;
+            combineAnimsDeSRCB.IsChecked = smtSetting.combineAnimsDeSR;
 
             importFormats = new[]
             {
@@ -111,7 +113,8 @@ namespace SoulsModelTool
                 ".dcx",
                 ".tpf",
                 ".cmsh",
-                ".cmdl"
+                ".cmdl",
+                ".cani"
             };
 
             FileHandler.SetSMTSettings(smtSetting);
@@ -163,6 +166,8 @@ namespace SoulsModelTool
             smtSetting.addFlverDummies = (bool)addDummyNodeCB.IsChecked;
             smtSetting.parentDummiesToAttachNodes = (bool)parentDummyToAttachCB.IsChecked;
             smtSetting.addTangentData = (bool)includeTangentDataCB.IsChecked;
+            smtSetting.oneModelDeSR = (bool)oneModelDeSRCB.IsChecked;
+            smtSetting.combineAnimsDeSR = (bool)combineAnimsDeSRCB.IsChecked;
             SMTSettingSave();
         }
 
@@ -189,7 +194,30 @@ namespace SoulsModelTool
             };
             if (openFileDialog.ShowDialog() == true)
             {
-                FileHandler.ConvertFileSMT(openFileDialog.FileNames);
+                bool wasDemonsSoulsModel = false;
+                foreach(var file in openFileDialog.FileNames)
+                {
+                    if(file.ToLower().EndsWith(".cmsh") || file.ToLower().EndsWith(".cmdl"))
+                    {
+                        wasDemonsSoulsModel = true;
+                        break;
+                    }
+                }
+                List<string> filenames = new List<string>();
+                filenames.AddRange(openFileDialog.FileNames);
+
+                OpenFileDialog openFileDialog1 = new OpenFileDialog()
+                {
+                    Title = "Select BluePoint CANI file(s)",
+                    Filter =
+                        $"BluePoint CANI animations (*.cani)|*.cani|All Files (*.*)|*",
+                    Multiselect = true
+                };
+                if(openFileDialog1.ShowDialog() == true)
+                {
+                    filenames.AddRange(openFileDialog1.FileNames);
+                }
+                FileHandler.ConvertFileSMT(filenames.ToArray());
             }
         }
 
@@ -260,14 +288,6 @@ namespace SoulsModelTool
                         bool clothImport = false;
                         var cmsh = BluePointConvert.ConvertToDeSRCMSH(aqp, aqn, rigidImport, clothImport);
                         File.WriteAllBytes(Path.ChangeExtension(filename, ".cmsh"), cmsh.GetBytes());
-                        /*
-                        File.WriteAllBytes(Path.ChangeExtension(filename, ".cmsh").Replace("instalod0.cmsh", "instalod1.cmsh"), cmsh.GetBytes());
-                        File.WriteAllBytes(Path.ChangeExtension(filename, ".cmsh").Replace("instalod0.cmsh", "instalod2.cmsh"), cmsh.GetBytes());
-                        File.WriteAllBytes(Path.ChangeExtension(filename, ".cmsh").Replace("instalod0.cmsh", "instalod3.cmsh"), cmsh.GetBytes());
-                        File.WriteAllBytes(Path.ChangeExtension(filename, ".cmsh").Replace("instalod0.cmsh", "instalod4.cmsh"), cmsh.GetBytes());
-                        File.WriteAllBytes(Path.ChangeExtension(filename, ".cmsh").Replace("instalod0.cmsh", "instalod5.cmsh"), cmsh.GetBytes());
-                        */
-
                     }
                 }
             }

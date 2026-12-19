@@ -85,10 +85,11 @@ namespace AquaModelTool
             metalWolfChaosOTRConvertToolStripMenuItem = new ToolStripMenuItem();
             metalWolfChaosMDLConvertUnfinishedMostlyWorksToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator12 = new ToolStripSeparator();
+            convertDebuglowpolyToobjToolStripMenuItem = new ToolStripMenuItem();
             generateMCGMCPToolStripMenuItem = new ToolStripMenuItem();
-            convertModelToDemonsSoulsflverToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator11 = new ToolStripSeparator();
             convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem = new ToolStripMenuItem();
+            convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem = new ToolStripMenuItem();
             convertDemonsSoulsPS5ctxrToolStripMenuItem = new ToolStripMenuItem();
             tryToDecompressShadowOfTheColossusFileToolStripMenuItem = new ToolStripMenuItem();
             noteShadowOfTheColossusPS4psarcsMUSTHaveTheirContentsPlacedInTheGamesEbootbinDirectoryToolStripMenuItem = new ToolStripMenuItem();
@@ -488,7 +489,7 @@ namespace AquaModelTool
             // 
             // otherGamesToolStripMenuItem
             // 
-            otherGamesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { convertSoulsflverTofbxToolStripMenuItem, exportFormatCB, soulsMirroringCB, soulsCoordSystemCB, exportWithMetadataToolStripMenuItem, applyMaterialNamesToMeshToolStripMenuItem, transformMeshToolStripMenuItem, addFBXRootNodeFixesBlenderSkinningIssuesTdToolStripMenuItem, addFLVERDummyNodesToolStripMenuItem, parentDummyNodesToAttachToolStripMenuItem, includeTangentDataToolStripMenuItem, toolStripSeparator14, setSoulsGameToolStripMenuItem, extractSoulsMapObjectLayoutFrommsbToolStripMenuItem, mSBExtractionExtractUnreferencedModelsAndTexturesToolStripMenuItem, mSBExtractionSeparateExtractionByModelToolStripMenuItem, toolStripSeparator15, dumpAllFromSoulsbndToolStripMenuItem, toolStripSeparator16, mWCBNDExtractToolStripMenuItem, otogi12datExtractToolStripMenuItem, mWCBNDPackToolStripMenuItem, metalWolfChaosMMDConvertToolStripMenuItem, metalWolfChaosOTRConvertToolStripMenuItem, metalWolfChaosMDLConvertUnfinishedMostlyWorksToolStripMenuItem, toolStripSeparator12, generateMCGMCPToolStripMenuItem, convertModelToDemonsSoulsflverToolStripMenuItem, toolStripSeparator11, convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem, convertDemonsSoulsPS5ctxrToolStripMenuItem, tryToDecompressShadowOfTheColossusFileToolStripMenuItem, noteShadowOfTheColossusPS4psarcsMUSTHaveTheirContentsPlacedInTheGamesEbootbinDirectoryToolStripMenuItem, convertFbxToDemonsSoulsPS5CmshToolStripMenuItem, convertDdsToDemonsSoulsPS5CtxrMustPlaceDdsInFinalCtxrDirectoryToolStripMenuItem });
+            otherGamesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { convertSoulsflverTofbxToolStripMenuItem, exportFormatCB, soulsMirroringCB, soulsCoordSystemCB, exportWithMetadataToolStripMenuItem, applyMaterialNamesToMeshToolStripMenuItem, transformMeshToolStripMenuItem, addFBXRootNodeFixesBlenderSkinningIssuesTdToolStripMenuItem, addFLVERDummyNodesToolStripMenuItem, parentDummyNodesToAttachToolStripMenuItem, includeTangentDataToolStripMenuItem, toolStripSeparator14, setSoulsGameToolStripMenuItem, extractSoulsMapObjectLayoutFrommsbToolStripMenuItem, mSBExtractionExtractUnreferencedModelsAndTexturesToolStripMenuItem, mSBExtractionSeparateExtractionByModelToolStripMenuItem, toolStripSeparator15, dumpAllFromSoulsbndToolStripMenuItem, toolStripSeparator16, mWCBNDExtractToolStripMenuItem, otogi12datExtractToolStripMenuItem, mWCBNDPackToolStripMenuItem, metalWolfChaosMMDConvertToolStripMenuItem, metalWolfChaosOTRConvertToolStripMenuItem, metalWolfChaosMDLConvertUnfinishedMostlyWorksToolStripMenuItem, toolStripSeparator12, convertDebuglowpolyToobjToolStripMenuItem, generateMCGMCPToolStripMenuItem, toolStripSeparator11, convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem, convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem, convertDemonsSoulsPS5ctxrToolStripMenuItem, tryToDecompressShadowOfTheColossusFileToolStripMenuItem, noteShadowOfTheColossusPS4psarcsMUSTHaveTheirContentsPlacedInTheGamesEbootbinDirectoryToolStripMenuItem, convertFbxToDemonsSoulsPS5CmshToolStripMenuItem, convertDdsToDemonsSoulsPS5CtxrMustPlaceDdsInFinalCtxrDirectoryToolStripMenuItem });
             otherGamesToolStripMenuItem.Name = "otherGamesToolStripMenuItem";
             otherGamesToolStripMenuItem.Size = new Size(344, 22);
             otherGamesToolStripMenuItem.Text = "Souls And FromSoft/BluePoint Games";
@@ -687,20 +688,19 @@ namespace AquaModelTool
             toolStripSeparator12.Name = "toolStripSeparator12";
             toolStripSeparator12.Size = new Size(647, 6);
             // 
+            // convertDebuglowpolyToobjToolStripMenuItem
+            // 
+            convertDebuglowpolyToobjToolStripMenuItem.Name = "convertDebuglowpolyToobjToolStripMenuItem";
+            convertDebuglowpolyToobjToolStripMenuItem.Size = new Size(650, 22);
+            convertDebuglowpolyToobjToolStripMenuItem.Text = "Convert Debug .lowpoly to .obj";
+            convertDebuglowpolyToobjToolStripMenuItem.Click += convertDebuglowpolyToobjToolStripMenuItem_Click;
+            // 
             // generateMCGMCPToolStripMenuItem
             // 
             generateMCGMCPToolStripMenuItem.Name = "generateMCGMCPToolStripMenuItem";
             generateMCGMCPToolStripMenuItem.Size = new Size(650, 22);
             generateMCGMCPToolStripMenuItem.Text = "Generate Demon's Souls MCG/MCP";
             generateMCGMCPToolStripMenuItem.Click += generateMCGMCPToolStripMenuItem_Click;
-            // 
-            // convertModelToDemonsSoulsflverToolStripMenuItem
-            // 
-            convertModelToDemonsSoulsflverToolStripMenuItem.Name = "convertModelToDemonsSoulsflverToolStripMenuItem";
-            convertModelToDemonsSoulsflverToolStripMenuItem.RightToLeft = RightToLeft.No;
-            convertModelToDemonsSoulsflverToolStripMenuItem.Size = new Size(650, 22);
-            convertModelToDemonsSoulsflverToolStripMenuItem.Text = "Convert model to Demon's Souls .flver";
-            convertModelToDemonsSoulsflverToolStripMenuItem.Click += convertModelToDemonsSoulsflverToolStripMenuItem_Click;
             // 
             // toolStripSeparator11
             // 
@@ -711,8 +711,15 @@ namespace AquaModelTool
             // 
             convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem.Name = "convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem";
             convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem.Size = new Size(650, 22);
-            convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem.Text = "Convert Shadow of the Colossus, Demon's Souls PS5 cmdl, cmsh to fbx";
+            convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem.Text = "Convert Shadow of the Colossus, Demon's Souls PS5 cmdl, cmsh + Demon's Souls cani to 1 fbx per cmsh";
             convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem.Click += convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem_Click;
+            // 
+            // convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem
+            // 
+            convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem.Name = "convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem";
+            convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem.Size = new Size(650, 22);
+            convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem.Text = "Convert Demon's Souls PS5 cmdl + cani to 1 fbx per anim";
+            convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem.Click += convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem_Click;
             // 
             // convertDemonsSoulsPS5ctxrToolStripMenuItem
             // 
@@ -2088,7 +2095,6 @@ namespace AquaModelTool
         private System.Windows.Forms.ToolStripMenuItem dumpAllTextToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem convertSoulsflverTofbxToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem assimpExportToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem convertModelToDemonsSoulsflverToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem filenameButton;
         private System.Windows.Forms.ToolStripMenuItem convertDemonsSoulsPS5CmdlToFbxToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem readNNMotionToolStripMenuItem;
@@ -2256,6 +2262,8 @@ namespace AquaModelTool
         private ToolStripMenuItem checkAllAnimationsToolStripMenuItem;
         private ToolStripMenuItem convertFbxToDemonsSoulsPS5CmshToolStripMenuItem;
         private ToolStripMenuItem convertDdsToDemonsSoulsPS5CtxrMustPlaceDdsInFinalCtxrDirectoryToolStripMenuItem;
+        private ToolStripMenuItem convertDebuglowpolyToobjToolStripMenuItem;
+        private ToolStripMenuItem convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem;
     }
 }
 

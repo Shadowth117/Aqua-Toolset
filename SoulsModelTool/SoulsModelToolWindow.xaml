@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:SoulsModelTool"
         xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
         mc:Ignorable="d"
-        Title="Souls Model Tool" Height="346" Width="700"
+        Title="Souls Model Tool" Height="425" Width="700"
         AllowDrop="True" Drop="FileDrop">
     <Window.Resources>
         <Style TargetType="FrameworkElement" x:Key="AreaSpacing">
@@ -31,7 +31,7 @@
             <MenuItem Header="File">
                 <MenuItem Header="Convert From Soft model, TPF, or archive" Click="ConvertModelToFBX" />
                 <Separator />
-                <MenuItem Header="Convert FBX to Demon's Souls Remake (PS5) flver" Click="ConvertFBXToDeSRModel" />
+                <MenuItem Header="Convert FBX to Demon's Souls Remake (PS5) cmsh" Click="ConvertFBXToDeSRModel" />
                 <MenuItem Header="Convert DDS to Demon's Souls Remake (PS5) ctxr (MUST have mipmaps and be in final ctxr folder!)" Click="ConvertDDSToCTXR" />
                 <MenuItem Header="Generate MCG, MCP" Click="GenerateMCPMCG" />
                 <Separator />
@@ -61,6 +61,16 @@
                         <CheckBox x:Name="parentDummyToAttachCB" Content="Parent dummy nodes to attach nodes (Only used if Add FLVER dummy nodes is selected)" IsChecked="True"
                                   Click="smtSettingSet" />
                         <CheckBox x:Name="includeTangentDataCB" Content="Include Tangent Data" IsChecked="False"
+                                  Click="smtSettingSet" />
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Demon's Souls PS5">
+                    <StackPanel>
+                        <CheckBox x:Name="oneModelDeSRCB"
+                                  Content="Only extract highest detail model from .cmdl" IsChecked="True"
+                                  Click="smtSettingSet" />
+                        <CheckBox x:Name="combineAnimsDeSRCB"
+                                  Content="Put all selected anims in each model (If unchecked, puts all anims in separate fbx files in the anims' directories)" IsChecked="True"
                                   Click="smtSettingSet" />
                     </StackPanel>
                 </GroupBox>

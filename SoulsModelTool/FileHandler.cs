@@ -3,27 +3,40 @@ using AquaModelLibrary.Core.FromSoft;
 using AquaModelLibrary.Core.General;
 using AquaModelLibrary.Core.ToolUX;
 using System;
+using System.Collections.Generic;
 using System.IO;
 
 namespace SoulsModelTool
 {
     public static class FileHandler
     {
-        public static void ConvertBluepointModel(string file)
+        public static bool fbxPerAnimDeSR = false;
+        public static void ConvertBluepointModel(string file, List<string> caniFiles)
         {
-            BluePointConvert.ConvertCMDLCMSH(file);
+            if(fbxPerAnimDeSR)
+            {
+                BluePointConvert.ConvertCMDLCMSH(file, caniFiles);
+            } else
+            {
+                BluePointConvert.ConvertCMDLCMSHPerAnim(file, caniFiles);
+            }
         }
 
         public static void ConvertFileSMT(string[] FileNames)
         {
+            List<string> caniFiles = new List<string>();
+            List<string> cmdlFiles = new List<string>();
             foreach (var file in FileNames)
             {
                 string ext = Path.GetExtension(file);
                 switch(ext.ToLower())
                 {
+                    case ".cani":
+                        caniFiles.Add(file);
+                        break;
                     case ".cmsh":
                     case ".cmdl":
-                        ConvertBluepointModel(file);
+                        cmdlFiles.Add(file);
                         break;
                     case ".ctxr":
                         BluePointConvert.ConvertCTXR(file);
@@ -32,6 +45,10 @@ namespace SoulsModelTool
                         SoulsConvert.ConvertFile(file);
                         break;
                 }
+            }
+            foreach(var file in cmdlFiles)
+            {
+                ConvertBluepointModel(file, caniFiles);
             }
         }
 
@@ -50,6 +67,8 @@ namespace SoulsModelTool
             SoulsConvert.addFlverDummies = smtSetting.addFlverDummies;
             SoulsConvert.parentDummiesToAttachNodes = smtSetting.parentDummiesToAttachNodes;
             SoulsConvert.addTangentData = smtSetting.addTangentData;
+            BluePointConvert.convertOnlyTopModel = smtSetting.oneModelDeSR;
+            FileHandler.fbxPerAnimDeSR = smtSetting.combineAnimsDeSR;
         }
 
         public static void ApplyModelImporterSettings(MainSetting mainSetting)

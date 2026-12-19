@@ -48,6 +48,7 @@ using AquaModelTool.Misc;
 using ArchiveLib;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using SoulsFormats;
+using SoulsFormats.Formats;
 using System.Collections.Immutable;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -3840,31 +3841,21 @@ namespace AquaModelTool
             };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-#if !DEBUG
-                List<string> cmshErrors = new List<string>();
-#endif
+                List<string> caniFiles = new();
+                OpenFileDialog openFileDialog1 = new OpenFileDialog()
+                {
+                    Title = "Select Bluepoint PS5 animation file(s)",
+                    Filter = "Bluepoint cani files|*.cani|All Files (*.*)|*",
+                    Multiselect = true
+                };
+                if (openFileDialog1.ShowDialog() == DialogResult.OK)
+                {
+                    caniFiles = openFileDialog1.FileNames.ToList();
+                }
                 foreach (var file in openFileDialog.FileNames)
                 {
-#if !DEBUG
-                    try
-                    {
-#endif
-                    BluePointConvert.ConvertCMDLCMSH(file);
-#if !DEBUG
-                    }
-                    catch (Exception ex)
-                    {
-                        cmshErrors.Add(ex.Message);
-                    }
-#endif
+                    BluePointConvert.ConvertCMDLCMSH(file, caniFiles);
                 }
-#if !DEBUG
-                if (cmshErrors.Count > 0)
-                {
-                    var programPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-                    File.WriteAllLines(Path.Combine(programPath, "cmshError.txt"), cmshErrors);
-                }
-#endif
             }
         }
 
@@ -4448,6 +4439,8 @@ namespace AquaModelTool
 
         private void readCGPRToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            var a = HashHelpers.FNV1a32Hash("ServerList");
+            var b = HashHelpers.FNV1a32Hash("ServerList".ToUpper());
             var openFileDialog = new OpenFileDialog()
             {
                 Title = "Select CGPR file",
@@ -8389,7 +8382,7 @@ namespace AquaModelTool
                         File.WriteAllBytes(Path.ChangeExtension(filename, ".cmsh").Replace("instalod0.cmsh", "instalod4.cmsh"), cmsh.GetBytes());
                         File.WriteAllBytes(Path.ChangeExtension(filename, ".cmsh").Replace("instalod0.cmsh", "instalod5.cmsh"), cmsh.GetBytes());
                         */
-                        
+
                     }
                 }
             }
@@ -8409,6 +8402,52 @@ namespace AquaModelTool
                 foreach (var file in openFileDialog.FileNames)
                 {
                     CTXR.ConvertDDSToCTXR_CTXC(file, file.Replace(".dds", ".ctxr"));
+                }
+            }
+        }
+
+        private void convertDebuglowpolyToobjToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var openFileDialog = new OpenFileDialog()
+            {
+                Title = "Select lowpoly file(s)",
+                Filter = "lowpoly texture files (*.lowpoly)|*.lowpoly",
+                FileName = "",
+                Multiselect = true
+            };
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                foreach (var file in openFileDialog.FileNames)
+                {
+                    var poly = new LowPoly(File.ReadAllLines(file));
+                    File.WriteAllLines(file + ".obj", poly.GetWavefrontObj());
+                }
+            }
+        }
+
+        private void convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog()
+            {
+                Title = "Select Bluepoint model file(s)",
+                Filter = "Bluepoint cmdl files|*.cmdl|Bluepoint cmsh files|*.cmsh|Bluepoint cmsh Files (*.cmsh, *.cmdl)|*.cmsh;*.cmdl|All Files (*.*)|*",
+            };
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                List<string> caniFiles = new();
+                OpenFileDialog openFileDialog1 = new OpenFileDialog()
+                {
+                    Title = "Select Bluepoint PS5 animation file(s)",
+                    Filter = "Bluepoint cani files|*.cani|All Files (*.*)|*",
+                    Multiselect = true
+                };
+                if(openFileDialog1.ShowDialog() == DialogResult.OK)
+                {
+                    caniFiles = openFileDialog1.FileNames.ToList();
+                }
+                foreach (var file in openFileDialog.FileNames)
+                {
+                    BluePointConvert.ConvertCMDLCMSHPerAnim(file, caniFiles);
                 }
             }
         }

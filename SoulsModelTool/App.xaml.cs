@@ -69,6 +69,18 @@ namespace SoulsModelTool
                     var argProcessed = arg.ToLower();
                     switch (argProcessed)
                     {
+                        case "-onemodeldesr":
+                            smtSetting.oneModelDeSR = true;
+                            break;
+                        case "-multimodeldesr":
+                            smtSetting.oneModelDeSR = false;
+                            break;
+                        case "-combineanimdesr":
+                            smtSetting.combineAnimsDeSR = true;
+                            break;
+                        case "-nocombineanimdesr":
+                            smtSetting.combineAnimsDeSR = false;
+                            break;
                         case "-tofbx":
                             smtSetting.exportFormat = ExportFormat.Fbx;
                             action = SoulsModelAction.toFBX;
