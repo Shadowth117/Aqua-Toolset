@@ -6280,6 +6280,8 @@ namespace AquaModelTool
                 bool errorDisplayed = false;
                 string currentIndexDirectory = "";
                 POE2Index index = null;
+                POE2Index highIndex = null;
+                POE2Index lowIndex = null;
                 foreach (var file in openFileDialog.FileNames)
                 {
                     byte[] bytes = File.ReadAllBytes(file);
@@ -6300,6 +6302,19 @@ namespace AquaModelTool
                             currentIndexDirectory = newIndexDirectory;
                             var indexPath = Path.Combine(newIndexDirectory, "_.index.bin");
                             index = new POE2Index(POE2ArchiveUtility.DecompressArchive(File.ReadAllBytes(indexPath))[0].file);
+
+                            var highIndexPath = Path.Combine(newIndexDirectory, "_.index.high.bin");
+                            if(File.Exists(highIndexPath))
+                            {
+                                highIndex = new POE2Index(POE2ArchiveUtility.DecompressArchive(File.ReadAllBytes(highIndexPath))[0].file, index);
+                            }
+
+                            var lowIndexPath = Path.Combine(newIndexDirectory, "_.index.low.bin");
+                            if(File.Exists(lowIndexPath))
+                            {
+                                lowIndex = new POE2Index(POE2ArchiveUtility.DecompressArchive(File.ReadAllBytes(lowIndexPath))[0].file, index);
+                            }
+
                         }
                     }
                     else
@@ -6310,7 +6325,8 @@ namespace AquaModelTool
                             errorDisplayed = true;
                         }
                     }
-                    var files = POE2ArchiveUtility.DecompressArchive(bytes, index, filePath);
+                    var finalIndex = highIndex.fileNames.Contains(filePath) ? highIndex : index.fileNames.Contains(filePath) ? index : lowIndex.fileNames.Contains(filePath) ? lowIndex : null;
+                    var files = POE2ArchiveUtility.DecompressArchive(bytes, finalIndex, filePath);
 
                     var outPath = file + "_";
                     Directory.CreateDirectory(outPath);
