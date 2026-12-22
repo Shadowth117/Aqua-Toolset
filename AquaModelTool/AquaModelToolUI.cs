@@ -8026,7 +8026,6 @@ namespace AquaModelTool
                 if (openFileDialog2.ShowDialog() == DialogResult.OK)
                 {
                     var path = new PATH(File.ReadAllBytes(openFileDialog.FileName));
-                    var pathOg = new PATH(File.ReadAllBytes(openFileDialog.FileName));
 
                     foreach (var file in openFileDialog2.FileNames)
                     {
@@ -8046,7 +8045,7 @@ namespace AquaModelTool
                             var isRaceMissionPath = Int32.Parse(splitFilename[5].Split('.')[0]) > 0 ? true : false;
 
                             AssimpModelImporter.scaleHandling = (AssimpModelImporter.ScaleHandling)importScaleTypeCB.SelectedIndex;
-                            var aqp = AssimpModelImporter.AssimpAquaConvertFull(file, 1, true, true, out var aqn, false, true, false, false);
+                            var aqp = AssimpModelImporter.AssimpAquaConvertFull(file, 1, true, true, out var aqn, false, false, false, true);
 
                             PathConvert.ImportSplineToPath(path, aqn, Path.GetFileName(openFileDialog.FileName), usesNormals,
                             isLiquidCurrent, isObjectPath, isRaceMissionPath, splineId, normalizeSplineNormalVectorToolStripMenuItem.Checked);
