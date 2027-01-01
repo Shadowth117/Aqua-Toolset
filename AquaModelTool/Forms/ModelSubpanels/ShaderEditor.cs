@@ -1,6 +1,6 @@
 ﻿using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData;
-using AquaModelLibrary.Data.Utility;
+using AquaModelLibrary.Helpers.Utility;
 
 namespace AquaModelTool
 {

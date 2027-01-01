@@ -2,7 +2,7 @@
 using AquaModelLibrary.Core.FromSoft;
 using AquaModelLibrary.Core.General;
 using AquaModelLibrary.Core.ToolUX;
-using AquaModelLibrary.Data.BluePoint.CTXR;
+using BluePointLib.CTXR;
 using AquaModelLibrary.Data.FromSoft;
 using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Data.Utility;

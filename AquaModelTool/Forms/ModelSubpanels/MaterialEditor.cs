@@ -1,5 +1,5 @@
 ﻿using AquaModelLibrary.Data.PSO2.Aqua;
-using AquaModelLibrary.Data.Utility;
+using AquaModelLibrary.Helpers.Utility;
 using AquaModelTool.Forms.ModelSubpanels.Material;
 using System.Numerics;
 

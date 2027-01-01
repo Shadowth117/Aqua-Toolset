@@ -13,10 +13,6 @@ using AquaModelLibrary.Data.BillyHatcher;
 using AquaModelLibrary.Data.BillyHatcher.ARCData;
 using AquaModelLibrary.Data.BillyHatcher.SetData;
 using AquaModelLibrary.Data.BlueDragon;
-using AquaModelLibrary.Data.BluePoint.CAWS;
-using AquaModelLibrary.Data.BluePoint.CGPR;
-using AquaModelLibrary.Data.BluePoint.CMDL;
-using AquaModelLibrary.Data.BluePoint.CTXR;
 using AquaModelLibrary.Data.Capcom.MonsterHunter;
 using AquaModelLibrary.Data.CustomRoboBattleRevolution;
 using AquaModelLibrary.Data.CustomRoboBattleRevolution.Model;
@@ -46,6 +42,11 @@ using AquaModelLibrary.Helpers.Readers;
 using AquaModelLibrary.ToolUX.CommonForms;
 using AquaModelTool.Misc;
 using ArchiveLib;
+using BluePointLib.CAWS;
+using BluePointLib.CGPR;
+using BluePointLib.CMDL;
+using BluePointLib.CTAL;
+using BluePointLib.CTXR;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using SoulsFormats;
 using SoulsFormats.Formats;
@@ -5712,7 +5713,7 @@ namespace AquaModelTool
                 {
                     try
                     {
-                        var a = new AquaModelLibrary.Data.BluePoint.CMSH.CMSH(File.ReadAllBytes(file));
+                        var a = new BluePointLib.CMSH.CMSH(File.ReadAllBytes(file));
                     }
                     catch
                     {
@@ -5824,7 +5825,7 @@ namespace AquaModelTool
                     using (MemoryStream ms = new MemoryStream(File.ReadAllBytes(file)))
                     using (BufferedStreamReaderBE<MemoryStream> sr = new BufferedStreamReaderBE<MemoryStream>(ms))
                     {
-                        var cmdl = new AquaModelLibrary.Data.BluePoint.CMDL.CMDLBasic.CMDLBasic(sr);
+                        var cmdl = new BluePointLib.CMDL.CMDLBasic.CMDLBasic(sr);
                     }
                 });
             }
@@ -6304,13 +6305,13 @@ namespace AquaModelTool
                             index = new POE2Index(POE2ArchiveUtility.DecompressArchive(File.ReadAllBytes(indexPath))[0].file);
 
                             var highIndexPath = Path.Combine(newIndexDirectory, "_.index.high.bin");
-                            if(File.Exists(highIndexPath))
+                            if (File.Exists(highIndexPath))
                             {
                                 highIndex = new POE2Index(POE2ArchiveUtility.DecompressArchive(File.ReadAllBytes(highIndexPath))[0].file, index);
                             }
 
                             var lowIndexPath = Path.Combine(newIndexDirectory, "_.index.low.bin");
-                            if(File.Exists(lowIndexPath))
+                            if (File.Exists(lowIndexPath))
                             {
                                 lowIndex = new POE2Index(POE2ArchiveUtility.DecompressArchive(File.ReadAllBytes(lowIndexPath))[0].file, index);
                             }
@@ -8414,8 +8415,21 @@ namespace AquaModelTool
             };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
+                List<string> combinedTex = new();
                 foreach (var file in openFileDialog.FileNames)
                 {
+                    if (file.Contains('#'))
+                    {
+                        var baseName = file.Split('#')[0];
+                        if (combinedTex.Contains(baseName))
+                        {
+                            continue;
+                        }
+                        else
+                        {
+                            combinedTex.Add(baseName);
+                        }
+                    }
                     CTXR.ConvertDDSToCTXR_CTXC(file, file.Replace(".dds", ".ctxr"));
                 }
             }
@@ -8456,13 +8470,44 @@ namespace AquaModelTool
                     Filter = "Bluepoint cani files|*.cani|All Files (*.*)|*",
                     Multiselect = true
                 };
-                if(openFileDialog1.ShowDialog() == DialogResult.OK)
+                if (openFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     caniFiles = openFileDialog1.FileNames.ToList();
                 }
                 foreach (var file in openFileDialog.FileNames)
                 {
                     BluePointConvert.ConvertCMDLCMSHPerAnim(file, caniFiles);
+                }
+            }
+        }
+
+        private void readCTALToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var openFileDialog = new OpenFileDialog()
+            {
+                Title = "Select CTAL file(s)",
+                Filter = "Texture Atlas|*.ctal",
+                FileName = "",
+                Multiselect = true
+            };
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                foreach (var file in openFileDialog.FileNames)
+                {
+                    var ctal = new CTAL(File.ReadAllBytes(file));
+                    float maxX = 0;
+                    float maxY = 0;
+                    float minX = 9999;
+                    float minY = 9999;
+                    foreach(var entry in ctal.entries)
+                    {
+                        entry.GetDimensionsAndLocationVector(out var topLeftPoint, out var minPoint, out var maxPoint);
+                        
+                        if(maxPoint.Y > entry.point0.Y && maxPoint.Y > entry.point1.Y)
+                        {
+                            var a = 0;
+                        }
+                    }
                 }
             }
         }

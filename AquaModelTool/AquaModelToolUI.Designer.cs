@@ -271,9 +271,9 @@ namespace AquaModelTool
             readWriteLNDTestToolStripMenuItem = new ToolStripMenuItem();
             dumpZlibTestToolStripMenuItem = new ToolStripMenuItem();
             readStageObjToolStripMenuItem = new ToolStripMenuItem();
-            setObjreadToolStripMenuItem = new ToolStripMenuItem();
             filePanel = new Panel();
             splitter1 = new Splitter();
+            readCTALToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -1783,7 +1783,7 @@ namespace AquaModelTool
             // 
             // debug3ToolStripMenuItem
             // 
-            debug3ToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { readPATHToolStripMenuItem, readPOF0ToolStripMenuItem, readStageDefToolStripMenuItem, decryptINCToolStripMenuItem, dumpBillyArcPof0ToolStripMenuItem, dumpExtremeAnimsToolStripMenuItem, protoThingToItemModelToolStripMenuItem, readCMDLToolStripMenuItem, checkToolStripMenuItem, checkAllcmshToolStripMenuItem, checkAllBillySetObjToolStripMenuItem, testReadOldCMDLToolStripMenuItem, readFlverTestToolStripMenuItem, readWriteTexTestToolStripMenuItem, pSOCryptTestToolStripMenuItem, customRoboGCSFDDumpToolStripMenuItem, customRoboPartReadToolStripMenuItem, billyLightTestToolStripMenuItem, pOE2IndexReadToolStripMenuItem, setEnemyReadToolStripMenuItem, setCameraReadToolStripMenuItem, readNOMsToolStripMenuItem, readStorySeqToolStripMenuItem, readWriteLNDTestToolStripMenuItem, dumpZlibTestToolStripMenuItem, readStageObjToolStripMenuItem, setObjreadToolStripMenuItem });
+            debug3ToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { readPATHToolStripMenuItem, readPOF0ToolStripMenuItem, readStageDefToolStripMenuItem, decryptINCToolStripMenuItem, dumpBillyArcPof0ToolStripMenuItem, dumpExtremeAnimsToolStripMenuItem, protoThingToItemModelToolStripMenuItem, readCMDLToolStripMenuItem, checkToolStripMenuItem, checkAllcmshToolStripMenuItem, checkAllBillySetObjToolStripMenuItem, testReadOldCMDLToolStripMenuItem, readFlverTestToolStripMenuItem, readWriteTexTestToolStripMenuItem, pSOCryptTestToolStripMenuItem, customRoboGCSFDDumpToolStripMenuItem, customRoboPartReadToolStripMenuItem, billyLightTestToolStripMenuItem, pOE2IndexReadToolStripMenuItem, setEnemyReadToolStripMenuItem, setCameraReadToolStripMenuItem, readNOMsToolStripMenuItem, readStorySeqToolStripMenuItem, readWriteLNDTestToolStripMenuItem, dumpZlibTestToolStripMenuItem, readStageObjToolStripMenuItem, readCTALToolStripMenuItem });
             debug3ToolStripMenuItem.Name = "debug3ToolStripMenuItem";
             debug3ToolStripMenuItem.Size = new Size(60, 23);
             debug3ToolStripMenuItem.Text = "Debug3";
@@ -1970,13 +1970,6 @@ namespace AquaModelTool
             readStageObjToolStripMenuItem.Text = "ReadStageObj";
             readStageObjToolStripMenuItem.Click += readStageObjToolStripMenuItem_Click;
             // 
-            // setObjreadToolStripMenuItem
-            // 
-            setObjreadToolStripMenuItem.Name = "setObjreadToolStripMenuItem";
-            setObjreadToolStripMenuItem.Size = new Size(213, 22);
-            setObjreadToolStripMenuItem.Text = "SetObjRead";
-            setObjreadToolStripMenuItem.Click += setObjreadToolStripMenuItem_Click;
-            // 
             // filePanel
             // 
             filePanel.AutoSize = true;
@@ -1996,6 +1989,13 @@ namespace AquaModelTool
             splitter1.Size = new Size(4, 296);
             splitter1.TabIndex = 2;
             splitter1.TabStop = false;
+            // 
+            // readCTALToolStripMenuItem
+            // 
+            readCTALToolStripMenuItem.Name = "readCTALToolStripMenuItem";
+            readCTALToolStripMenuItem.Size = new Size(213, 22);
+            readCTALToolStripMenuItem.Text = "ReadCTAL";
+            readCTALToolStripMenuItem.Click += readCTALToolStripMenuItem_Click;
             // 
             // AquaModelTool
             // 
@@ -2257,13 +2257,13 @@ namespace AquaModelTool
         private ToolStripMenuItem readWDSNToolStripMenuItem;
         private ToolStripMenuItem aniArcTestToolStripMenuItem;
         private ToolStripMenuItem readStageObjToolStripMenuItem;
-        private ToolStripMenuItem setObjreadToolStripMenuItem;
         private ToolStripMenuItem mirrorPOEModelDataToolStripMenuItem;
         private ToolStripMenuItem checkAllAnimationsToolStripMenuItem;
         private ToolStripMenuItem convertFbxToDemonsSoulsPS5CmshToolStripMenuItem;
         private ToolStripMenuItem convertDdsToDemonsSoulsPS5CtxrMustPlaceDdsInFinalCtxrDirectoryToolStripMenuItem;
         private ToolStripMenuItem convertDebuglowpolyToobjToolStripMenuItem;
         private ToolStripMenuItem convertDemonsSoulsPS5CmdlAndCaniAnimationsToFbxToolStripMenuItem;
+        private ToolStripMenuItem readCTALToolStripMenuItem;
     }
 }
 

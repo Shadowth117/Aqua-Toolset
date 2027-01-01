@@ -1,4 +1,4 @@
-﻿using AquaModelLibrary.Data.DataTypes.SetLengthStrings;
+﻿using AquaModelLibrary.Helpers.DataTypes.SetLengthStrings;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData;
 
 namespace AquaModelTool.Forms.ModelSubpanels
